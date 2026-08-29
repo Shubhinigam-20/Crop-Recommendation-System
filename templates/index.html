@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Crop Recommendation System</title>
+        <link rel="stylesheet" href="{{url_for('static',filename='style.css')}}">
+    </head>
+    <body>
+        <div class="container">
+            <div class="header">
+                <h1>Crop Recommendation System</h1>
+        <p>Find the most suitable crop based on  Soil and Weather Conditions. </p>
+            </div>
+            <div class="form-card">
+                <h2>Enter Crop Conditions</h2>
+                 <form method="post">
+                    <div class="input-group">
+                        <label>Nitrogen (N):</label>
+            <input type="number" name="N" step="any" placeholder="Enter Nitrogen value" required>
+                    </div>
+
+                      <div class="input-group">
+                        <label>Phosphorus (P):</label>
+            <input type="number" name="P" step="any" placeholder="Enter Phosphorus value" required>
+                    </div>
+
+                     <div class="input-group">
+                        <label>Potassium (K):</label>
+            <input type="number" name="K" step="any" placeholder="Enter Potassium  value" required>
+                    </div>
+
+                    <div class="input-group">
+                        <label>Temperature (°C):</label>
+            <input type="number" name="temperature" step="any" placeholder="Enter temperature" required>
+                    </div>
+
+                    <div class="input-group">
+                        <label>Humidity (%)</label>
+                        <input type="number" name="humidity" step="any" placeholder="Enter humidity" required>
+                    </div>
+
+                    <div class="input-group">
+                        <label>pH Level</label>
+                        <input type="number" name="ph" step="any" placeholder="Enter pH value" required>
+                    </div>
+
+                    <div class="input-group">
+                        <label>Rainfall (mm)</label>
+                        <input type="number" name="rainfall" step="any" placeholder="Enter rainfall" required>
+                    </div>
+
+                    <button type="submit">
+                        Recommended Crop
+                    </button>
+                 </form>
+                 {% if prediction %}
+                 <div class="result-card">
+                 <h2>Recommended Crop </h2>
+                 <h3>{{ prediction|upper }}</h3>
+
+                 <img src="{{url_for('static',filename='images/'+crop_image)}}" alt="{{prediction}}">
+                 </div>
+                 {% endif %}
+
+            </div>
+
+        </div>
+        
+    </body>
+    
+</html>
